@@ -5,7 +5,9 @@
   --grey: #6A6A6A;      /* 보조 글자 */
   --line: #DCDCDC;      /* 옅은 구분선 */
 
-  --font: "EB Garamond", "Nanum Myeongjo", Georgia, "AppleMyungjo", "Batang", serif;   /* 라틴은 EB Garamond, 한글은 나눔명조 */
+  /* 라틴은 EB Garamond, 한글은 나눔명조. "NM Site"는 사이트에 쓰인 한글만 담은 부분 글꼴(assets/fonts.css)이고,
+     거기에 없는 글자는 뒤의 "Nanum Myeongjo"(site.js가 나중에 불러옴)로 표시된다. */
+  --font: "EB Garamond", "NM Site", "Nanum Myeongjo", Georgia, "AppleMyungjo", "Batang", serif;
 
   --fs: 16px;           /* 본문 */
   --fs-s: 13.5px;       /* 메모, 캡션, 날짜 */

@@ -51,6 +51,15 @@
     window.addEventListener('resize', markCurrent);
     markCurrent();
   }
+
+  /* 부분 글꼴(NM Site)에 없는 한글에 대비해, 화면을 다 그린 뒤 Google의 나눔명조 목록을 불러 둔다.
+     글꼴 파일은 부분 글꼴에 없는 글자가 화면에 있을 때만 받는다. */
+  window.addEventListener('load', function () {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Nanum+Myeongjo&display=swap';
+    document.head.appendChild(link);
+  });
 })();
 
 /* ------------------------------------------------------------------
