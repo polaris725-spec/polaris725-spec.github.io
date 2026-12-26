@@ -1,0 +1,9 @@
+# 배포·검사 도구가 남기는 폴더
+.vercel/
+.playwright-mcp/
+
+# Windows·OneDrive가 만드는 파일
+Thumbs.db
+desktop.ini
+*.tmp
+~$*

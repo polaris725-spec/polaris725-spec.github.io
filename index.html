@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<!--
+  수정 안내
+  1. 메뉴와 제목은 항상 영어다. 본문만 영문·국문 한 쌍으로 들어 있다(class="en" 영문, class="ko" 국문).
+  2. 글자 크기와 색은 assets/style.css 맨 위의 변수에서 바꾼다.
+  3. 목록(논문, 이력)은 <li class="row"> 한 줄을 복사해 늘린다. 최근 것이 위로 오게 넣는다.
+  4. 첫 화면의 도면은 assets/site.js가 그린다. 치수는 그 파일 위쪽의 숫자에서 바꾼다.
+-->
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jingyu Choi | Architecture and urban planning research</title>
+<meta name="description" content="Jingyu Choi (최진규) is a master's student in architecture at Seoul National University. Research on the architecture and urban form of Seoul.">
+<meta name="author" content="Jingyu Choi">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jingyu Choi | Architecture and urban planning research">
+<meta property="og:description" content="Research on the architecture and urban form of Seoul.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+/* 저장된 본문 언어를 그리기 전에 적용한다. 처음에는 영문으로 연다. */
+(function () {
+  var l = null;
+  try { l = localStorage.getItem('site-lang'); } catch (e) {}
+  if (l !== 'ko') { l = 'en'; }
+  document.documentElement.setAttribute('data-lang', l);
+  document.documentElement.lang = l;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Jingyu Choi <span lang="ko">최진규</span></a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap strap">
+    <span class="cap">Architecture · Urban form · Seoul</span>
+    <div class="lang" role="group" aria-label="Text language">
+      <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-set-lang="ko" aria-pressed="false">Korean</button>
+    </div>
+  </div>
+
+  <!-- 첫 화면: 왼쪽에 제목, 오른쪽에 도면 -->
+  <section class="hero wrap" aria-labelledby="h-title">
+    <div class="hero-text">
+      <h1 id="h-title">Jingyu Choi <span class="native" lang="ko">최진규</span></h1>
+      <p class="statement">
+        <span class="en">Architecture and urban form in Seoul</span>
+        <span class="ko">서울의 건축과 도시형태</span>
+      </p>
+      <p class="who">
+        <span class="en">Master's student at the Lab for Architecture Urban Space (LAUS), Department of Architecture, Seoul National University.</span>
+        <span class="ko">서울대학교 대학원 건축학과 건축도시공간연구실(LAUS) 석사과정.</span>
+      </p>
+      <p class="go">
+        <a href="#research">Research</a>
+        <a href="mailto:polaris725@snu.ac.kr">polaris725@snu.ac.kr</a>
+      </p>
+    </div>
+
+    <figure class="fig">
+      <div class="fig-head">
+        <span class="cap">Axonometric · Three blocks</span>
+        <span class="cap">Fig. 1</span>
+      </div>
+
+      <svg class="axo wide" id="axo" viewBox="0 0 400 345" role="img" aria-labelledby="axo-title"><title id="axo-title">Axonometric drawing of three city blocks: small lots with low houses, a block redeveloped into one lot with a tower, and a block of slab apartments and street-front buildings</title></svg>
+
+      <div class="slide">
+        <label for="merge">Merge the lots</label>
+        <input type="range" id="merge" min="0" max="100" value="100">
+      </div>
+
+      <ol class="key">
+        <li>
+          <span class="n">1</span>
+          <span>
+            <b>Streets</b>
+            <span class="en">A main street, side streets and alleys.</span>
+            <span class="ko">큰길, 이면도로, 골목.</span>
+          </span>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <span>
+            <b>Lots</b>
+            <span class="en">Lot lines. Small lots merge into one when a block is redeveloped.</span>
+            <span class="ko">필지선. 블록이 정비되면 작은 필지가 하나로 합쳐진다.</span>
+          </span>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <span>
+            <b>Building types</b>
+            <span class="en">Low houses, street-front buildings, slab apartments and a tower.</span>
+            <span class="ko">저층 주택, 가로변 건물, 판상형 아파트, 고층 건물.</span>
+          </span>
+        </li>
+        <li>
+          <span class="n">4</span>
+          <span>
+            <b>Regulation</b>
+            <span class="en">The height limit and floor area ratio that a plan sets for the block.</span>
+            <span class="ko">계획이 블록에 정하는 높이 한도와 용적률.</span>
+          </span>
+        </li>
+      </ol>
+
+      <figcaption>
+        <span class="en">Fig. 1. Schematic axonometric of three blocks. Not to scale, and not a real site.</span>
+        <span class="ko">그림 1. 세 블록의 축측 투상 개념도. 축척이 없고 실제 장소가 아니다.</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <div class="wrap index">
+    <span class="cap">Index</span>
+    <span class="cap">01 — 05</span>
+  </div>
+
+  <!-- 01 About -->
+  <section class="sec wrap" id="about" aria-labelledby="h-about">
+    <div class="label"><span class="no">01</span><h2 class="cap" id="h-about">About</h2></div>
+    <div class="body">
+      <div class="main">
+        <!-- 사진을 넣으려면 assets/img/portrait.jpg를 두고 아래 주석을 푼다.
+        <img class="portrait" src="assets/img/portrait.jpg" alt="Jingyu Choi" width="480" height="600" loading="lazy">
+        -->
+        <p class="en">Master's student at the Lab for Architecture Urban Space (LAUS), Department of Architecture, Seoul National University. Graduate of the five-year architecture programme at Myongji University's College of Architecture. Worked at two architecture firms between 2022 and 2026 before graduate school.</p>
+        <p class="en">Research on how plans, regulations and design review have produced the buildings and urban form of Seoul. Current work covers redevelopment in the area once enclosed by the Joseon-period city wall, where projects since the mid-2000s have often uncovered building sites, roads and drains of the old city. The main sources are public records: planning notices, project approvals, building registers and committee minutes.</p>
+
+        <p class="ko">서울대학교 대학원 건축학과 건축도시공간연구실(LAUS) 석사과정. 명지대학교 건축대학 건축학과(5년제)를 졸업하고, 대학원 진학 전 2022년부터 2026년까지 건축사사무소 두 곳에서 일했다.</p>
+        <p class="ko">서울의 건축과 도시형태가 계획, 법규, 심의 제도에 따라 만들어진 과정을 연구한다. 지금은 조선시대 도성 안이었던 사대문 안 지역의 정비사업을 다룬다. 이 지역에서는 2000년대 중반부터 정비사업 과정에서 조선시대 건물지, 도로, 배수로 유구가 다수 출토되었다. 주된 자료는 정비계획 고시, 사업시행인가 고시, 건축물대장, 위원회 회의록 같은 공문서다.</p>
+      </div>
+      <aside class="notes">
+        <dl>
+          <dt>Affiliation</dt>
+          <dd>
+            <span class="en">Lab for Architecture Urban Space (LAUS), Department of Architecture, Graduate School, Seoul National University</span>
+            <span class="ko">서울대학교 대학원 건축학과 건축도시공간연구실(LAUS)</span>
+          </dd>
+          <dt>Fields</dt>
+          <dd>
+            <span class="en">Architecture, urbanism, history and theory</span>
+            <span class="ko">건축, 도시, 역사와 이론</span>
+          </dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 02 Research -->
+  <section class="sec wrap" id="research" aria-labelledby="h-research">
+    <div class="label"><span class="no">02</span><h2 class="cap" id="h-research">Research</h2></div>
+    <div class="body">
+      <div class="main">
+        <p class="cap meta"><span class="en">Current research · 2026–present · Manuscript in preparation</span><span class="ko">Current research · 2026–현재 · 논문 준비 중</span></p>
+        <h3>Redevelopment and archaeological remains in Seoul's historic core</h3>
+        <p class="en">Each redevelopment plan in Seoul sets a maximum floor area ratio through a calculation that gives a bonus for land or buildings donated to the city. In 2015 the city added a provision to this calculation: when a project conserved archaeological remains in full and donated an exhibition hall for them, the hall counted as a public contribution, and the city planning committee could relax the height limit. The provision came to be called the Gongpyeong Rule, after the redevelopment area where it was first applied.</p>
+        <p class="en">The study compares floor area ratios and height limits, project by project, for redevelopment projects completed between 2004 and 2026.</p>
+
+        <p class="ko">서울의 정비계획은 사업마다 상한용적률을 산식으로 정하고, 토지나 건축물을 기부채납하면 용적률 인센티브를 부여한다. 2015년 서울시는 이 산식에 항목을 신설해, 사업시행자가 유구를 전면 보존하고 유구전시관을 기부채납하면 전시관을 공공기여로 인정하고 도시계획위원회 심의를 거쳐 높이 한도를 완화할 수 있게 했다. 이 항목은 처음 적용된 정비구역의 이름을 따 '공평룰'로 불리게 되었다.</p>
+        <p class="ko">2004–2026년에 준공된 정비사업을 대상으로 용적률과 높이 한도를 사업별로 비교한다.</p>
+      </div>
+      <aside class="notes">
+        <dl>
+          <dt>Materials</dt>
+          <dd><span class="en">Planning notices, project approvals, building registers</span><span class="ko">정비계획 고시, 사업시행인가 고시, 건축물대장</span></dd>
+          <dt>Area</dt>
+          <dd><span class="en">Seoul's historic core, inside the Four Great Gates</span><span class="ko">서울 사대문 안</span></dd>
+        </dl>
+      </aside>
+
+      <figure class="fig2">
+        <div class="fig2-draw">
+          <div class="fig-head">
+            <span class="cap">Axonometric · Redevelopment block</span>
+            <span class="cap">Fig. 2</span>
+          </div>
+          <svg class="axo" id="axo2" viewBox="0 0 400 600" role="img" aria-labelledby="axo2-title"><title id="axo2-title">Axonometric drawing of a redevelopment block: a tower, the street level with surrounding lots, and an exhibition hall with archaeological remains below</title></svg>
+        </div>
+        <div class="fig2-side">
+          <div class="slide">
+            <label for="lift">Separate the levels</label>
+            <input type="range" id="lift" min="0" max="100" value="80">
+          </div>
+          <ol class="key one">
+        <li>
+          <span class="n">1</span>
+          <span>
+            <b>Height limit</b>
+            <span class="en">The tallest a building on the site may be under its redevelopment plan.</span>
+            <span class="ko">정비계획이 정한 건축물의 최고 높이.</span>
+          </span>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <span>
+            <b>Floor area ratio</b>
+            <span class="en">Total floor area above ground as a percentage of the site area. Each plan sets a maximum.</span>
+            <span class="ko">대지면적에 대한 지상 연면적의 비율. 정비계획마다 상한을 정한다.</span>
+          </span>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <span>
+            <b>Street level and lots</b>
+            <span class="en">Streets, lots and low buildings around the site. Fine lines inside the site show lots merged by the redevelopment.</span>
+            <span class="ko">대지 주변의 가로, 필지, 저층 건물. 대지 안의 가는 선은 정비사업으로 합쳐진 필지.</span>
+          </span>
+        </li>
+        <li>
+          <span class="n">4</span>
+          <span>
+            <b>Exhibition hall and remains</b>
+            <span class="en">Remains conserved on the site, shown in a hall that the developer donates to the city.</span>
+            <span class="ko">부지 안에 보존한 유구와, 사업시행자가 기부채납하는 유구전시관.</span>
+          </span>
+        </li>
+          </ol>
+          <p class="figcap">
+            <span class="en">Fig. 2. Schematic axonometric of a redevelopment block and its surroundings. Not to scale.</span>
+            <span class="ko">그림 2. 정비사업 부지와 주변 블록의 축측 투상 개념도. 축척 없음.</span>
+          </p>
+        </div>
+      </figure>
+
+      <div class="pair">
+        <figure>
+          <img src="assets/img/site-above.jpg" width="1200" height="1200" loading="lazy"
+               alt="Office towers seen from the street at the entrance to the Gongpyeong Historic Sites Museum in Seoul">
+          <figcaption>
+            <b>Above ground</b>
+            <span class="en">Towers at the entrance to the Gongpyeong Historic Sites Museum, Seoul.</span>
+            <span class="ko">서울 공평도시유적전시관 입구의 건물.</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/site-below.jpg" width="1600" height="1200" loading="lazy"
+               alt="Stone foundations of Joseon-period buildings on display inside the museum">
+          <figcaption>
+            <b>Below ground</b>
+            <span class="en">Remains on display inside the museum. Photographs by the author, October 2026.</span>
+            <span class="ko">전시관 안의 유구. 사진: 필자, 2026년 10월.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 앞으로 다루려는 주제. 정해지는 대로 고치거나 지운다. -->
+      <h3 class="cap group spaced">Interests</h3>
+      <ul class="rows">
+        <li class="row">
+          <span class="when">Urban form</span>
+          <div class="what">
+            <p class="ttl">Streets, lots, blocks and building types of Seoul, and the plans and regulations behind them</p>
+            <p class="sub ko">서울의 가로, 필지, 블록, 건축 유형과 이를 만든 계획·법규</p>
+          </div>
+        </li>
+        <li class="row">
+          <span class="when">Lots and streets</span>
+          <div class="what">
+            <p class="ttl">Changes in lot patterns and street networks in Seoul over time</p>
+            <p class="sub ko">서울의 필지와 가로망이 변해 온 과정</p>
+          </div>
+        </li>
+        <li class="row">
+          <span class="when">Institutions</span>
+          <div class="what">
+            <p class="ttl">The administrative and legal setting in which buildings are designed and approved in Korea</p>
+            <p class="sub ko">한국에서 건축이 설계되고 허가되는 행정적·법적 조건</p>
+          </div>
+        </li>
+        <li class="row">
+          <span class="when">History and theory</span>
+          <div class="what">
+            <p class="ttl">Modern architecture and urban change in Korea, and how their history has been written</p>
+            <p class="sub ko">한국 근현대 건축과 도시 변화, 그리고 그 역사가 서술된 방식</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 03 Publications -->
+  <section class="sec wrap" id="publications" aria-labelledby="h-publications">
+    <div class="label"><span class="no">03</span><h2 class="cap" id="h-publications">Publications</h2></div>
+    <div class="body">
+
+      <h3 class="cap group">Journal article</h3>
+      <ol class="rows">
+        <li class="row">
+          <span class="when">2021</span>
+          <div class="what">
+            <p class="ttl"><a href="papers/post-covid-competitions.html">Identifying the Concept Ideas Proposed by the Architectural and Urban Design Competitions on the Post-COVID-19 Topics in South Korea</a></p>
+            <p class="sub" lang="ko">포스트코로나 건축도시설계 공모전의 핵심개념 분석</p>
+            <p class="sub">Youngwoo Kim, <b>Jingyu Choi</b>, Bumjoon Kang. <i>Journal of the Architectural Institute of Korea</i> <span class="nb">37(12), 129–140.</span> <a href="papers/post-covid-competitions.html">Summary</a> <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002787101" rel="noopener">KCI</a></p>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="cap group">Research assistance at the Seoul Institute</h3>
+      <ol class="rows">
+        <li class="row">
+          <span class="when">2026</span>
+          <div class="what">
+            <p class="ttl">Fifty years of change in Seoul's downtown redevelopment policy <span class="tag">Translated title</span></p>
+            <p class="sub" lang="ko">서울 도심재개발 정책변천 50년사</p>
+            <p class="sub"><span lang="ko">양재섭·강범준·김광중·반영권.</span> <span class="en">Seoul Institute. Research assistant.</span><span class="ko">서울연구원. 연구보조원.</span></p>
+          </div>
+        </li>
+        <li class="row">
+          <span class="when">2021</span>
+          <div class="what">
+            <p class="ttl">Socio-spatial characteristics of areas with concentrated elderly populations in Seoul and directions for neighbourhood improvement <span class="tag">Translated title</span></p>
+            <p class="sub" lang="ko">서울시 고령인구 밀집지역 사회공간적 특성과 근린환경 개선방향</p>
+            <p class="sub"><span lang="ko">양재섭·성수연.</span> <span class="en">Seoul Institute, 2020-BR-11. Research assistant.</span><span class="ko">서울연구원, 2020-BR-11. 연구보조원.</span> <a href="https://www.si.re.kr/bbs/view.do?key=2024100039&amp;pstSn=2107260003" rel="noopener">Seoul Institute</a></p>
+          </div>
+        </li>
+      </ol>
+
+    </div>
+  </section>
+
+  <!-- 04 CV -->
+  <section class="sec wrap" id="cv" aria-labelledby="h-cv">
+    <div class="label"><span class="no">04</span><h2 class="cap" id="h-cv">CV</h2></div>
+    <div class="body">
+
+      <h3 class="cap group">Education</h3>
+      <ul class="rows">
+        <li class="row">
+          <span class="when">2026.09–2028.08</span>
+          <div class="what">
+            <p class="ttl"><span class="en">Seoul National University</span><span class="ko">서울대학교</span></p>
+            <p class="sub">
+              <span class="en">Master's programme, Department of Architecture, Graduate School. Lab for Architecture Urban Space (LAUS)</span>
+              <span class="ko">대학원 건축학과 석사과정. 건축도시공간연구실(LAUS)</span>
+            </p>
+          </div>
+        </li>
+        <li class="row">
+          <!-- 재학 기간은 아래 칸에 '연도.월–연도.월' 형식으로 적는다 -->
+          <span class="when"></span>
+          <div class="what">
+            <p class="ttl"><span class="en">Myongji University</span><span class="ko">명지대학교</span></p>
+            <p class="sub">
+              <span class="en">Five-year architecture programme, College of Architecture</span>
+              <span class="ko">건축대학 건축학과(5년제)</span>
+            </p>
+          </div>
+        </li>
+      </ul>
+
+      <h3 class="cap group">Experience</h3>
+      <ul class="rows">
+        <li class="row">
+          <span class="when">2026.01–2026.08</span>
+          <div class="what">
+            <p class="ttl"><span class="en">Eum Architects</span><span class="ko">이음건축사사무소</span></p>
+            <p class="sub en" lang="ko">이음건축사사무소</p>
+          </div>
+        </li>
+        <li class="row">
+          <span class="when">2024.01–2025.12</span>
+          <div class="what">
+            <p class="ttl"><span class="en">Atec Architects</span><span class="ko">Atec종합건축사사무소</span></p>
+            <p class="sub en" lang="ko">Atec종합건축사사무소</p>
+          </div>
+        </li>
+        <li class="row">
+          <span class="when">2022.01–2022.12</span>
+          <div class="what">
+            <p class="ttl"><span class="en">Eum Architects</span><span class="ko">이음건축사사무소</span></p>
+            <p class="sub en" lang="ko">이음건축사사무소</p>
+          </div>
+        </li>
+      </ul>
+
+    </div>
+  </section>
+
+  <!-- 05 Contact -->
+  <section class="sec wrap" id="contact" aria-labelledby="h-contact">
+    <div class="label"><span class="no">05</span><h2 class="cap" id="h-contact">Contact</h2></div>
+    <div class="body">
+      <div class="main">
+        <p><a href="mailto:polaris725@snu.ac.kr">polaris725@snu.ac.kr</a></p>
+        <p class="quiet">
+          <span class="en">Lab for Architecture Urban Space (LAUS)<br>Department of Architecture, Seoul National University<br>1 Gwanak-ro, Gwanak-gu, Seoul 08826, Korea</span>
+          <span class="ko">서울대학교 건축학과 건축도시공간연구실(LAUS)<br>08826 서울특별시 관악구 관악로 1</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 Jingyu Choi</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

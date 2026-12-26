@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<!--
+  논문 요약 페이지. 내용은 KCI에 실린 초록(국문·영문)에서 확인한 것만 적었다.
+  움직이는 그림은 ../assets/paper.js가 그린다.
+-->
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-COVID-19 design competitions in South Korea | Jingyu Choi</title>
+<meta name="description" content="Summary of a 2021 article in the Journal of the Architectural Institute of Korea on the design concepts proposed in post-COVID-19 architectural and urban design competitions in South Korea.">
+<meta name="author" content="Jingyu Choi">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  var l = null;
+  try { l = localStorage.getItem('site-lang'); } catch (e) {}
+  if (l !== 'ko') { l = 'en'; }
+  document.documentElement.setAttribute('data-lang', l);
+  document.documentElement.lang = l;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Jingyu Choi <span lang="ko">최진규</span></a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications" aria-current="true">Publications</a>
+      <a href="../index.html#cv">CV</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap strap">
+    <a class="cap" href="../index.html#publications">Back to publications</a>
+    <div class="lang" role="group" aria-label="Text language">
+      <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-set-lang="ko" aria-pressed="false">Korean</button>
+    </div>
+  </div>
+
+  <article>
+    <header class="wrap paper-head">
+      <p class="cap">Journal article · 2021</p>
+      <h1>Identifying the Concept Ideas Proposed by the Architectural and Urban Design Competitions on the Post-COVID-19 Topics in South Korea</h1>
+      <p class="paper-ko" lang="ko">포스트코로나 건축도시설계 공모전의 핵심개념 분석</p>
+      <p class="paper-by">Youngwoo Kim, <b>Jingyu Choi</b>, Bumjoon Kang. <i>Journal of the Architectural Institute of Korea</i> <span class="nb">37(12), 129–140.</span> <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002787101" rel="noopener">KCI</a></p>
+    </header>
+
+    <!-- 그림 1: 움직이는 요약 그림 -->
+    <figure class="wrap anim-fig">
+      <div class="fig-head">
+        <span class="cap">Summary in four steps</span>
+        <span class="cap">Fig. 1</span>
+      </div>
+
+      <svg class="anim" id="anim" viewBox="0 0 640 440" role="img" aria-labelledby="anim-title"><title id="anim-title">Animated axonometric drawing of the study in four steps: the 102 entries, the most frequent design concepts, the keyword network, and the common topic</title></svg>
+
+      <div class="anim-ctl">
+        <ol class="steps">
+          <li><button type="button" data-step="0" aria-pressed="true">1 Material</button></li>
+          <li><button type="button" data-step="1" aria-pressed="false">2 Frequency</button></li>
+          <li><button type="button" data-step="2" aria-pressed="false">3 Network</button></li>
+          <li><button type="button" data-step="3" aria-pressed="false">4 Topic</button></li>
+        </ol>
+        <button type="button" class="playpause" id="playpause" aria-pressed="true">Pause</button>
+      </div>
+
+      <div class="anim-cap" aria-live="polite">
+        <p data-cap="0">
+          <span class="en">102 winning entries from five design competitions held in Korea in 2020.</span>
+          <span class="ko">2020년 국내 공모전 5개의 당선작 102점.</span>
+        </p>
+        <p data-cap="1" hidden>
+          <span class="en">Each entry was labelled with keywords for its design concepts. The four most frequent, in order, were green infrastructure (1), space flexibility (2), elevated circulation systems (3) and social density control (4).</span>
+          <span class="ko">작품마다 설계 개념 키워드를 붙였다. 빈도는 녹색 인프라(1), 공간 가변성(2), 입체 동선 체계(3), 사회적 밀도 조절(4) 순으로 높았다.</span>
+        </p>
+        <p data-cap="2" hidden>
+          <span class="en">In the semantic network of keywords, green infrastructure (1) and social density control (4) had high centrality.</span>
+          <span class="ko">키워드 의미망에서는 녹색 인프라(1)와 사회적 밀도 조절(4)의 중심성이 높았다.</span>
+        </p>
+        <p data-cap="3" hidden>
+          <span class="en">LDA topic modelling found a topic common across the entries: social density control (4), common space (5), green infrastructure (1), temporary buildings (6) and mobility hubs (7).</span>
+          <span class="ko">LDA 토픽모델링에서는 사회적 밀도 조절(4), 공용공간(5), 녹색 인프라(1), 임시 건축물(6), 모빌리티 허브(7)로 이루어진 토픽이 표본 전반에 나타났다.</span>
+        </p>
+      </div>
+
+      <ol class="anim-key">
+        <li data-el="GI"><span class="n">1</span><span><b>Green infrastructure</b><span class="en">Trees on roofs and in a park.</span><span class="ko">옥상과 공원의 나무.</span></span></li>
+        <li data-el="SF"><span class="n">2</span><span><b>Space flexibility</b><span class="en">A room with a partition that moves.</span><span class="ko">칸막이가 움직이는 방.</span></span></li>
+        <li data-el="EC"><span class="n">3</span><span><b>Elevated circulation</b><span class="en">A walkway between two buildings.</span><span class="ko">두 건물을 잇는 공중 보행로.</span></span></li>
+        <li data-el="SD"><span class="n">4</span><span><b>Social density control</b><span class="en">People kept apart in a shared space.</span><span class="ko">공용공간에서 간격을 둔 사람들.</span></span></li>
+        <li data-el="CS"><span class="n">5</span><span><b>Common space</b><span class="en">A plaza.</span><span class="ko">광장.</span></span></li>
+        <li data-el="TB"><span class="n">6</span><span><b>Temporary buildings</b><span class="en">Small shelters.</span><span class="ko">작은 임시 구조물.</span></span></li>
+        <li data-el="MH"><span class="n">7</span><span><b>Mobility hubs</b><span class="en">A sheltered stop on the street.</span><span class="ko">가로변의 정류 시설.</span></span></li>
+        <li data-el="SA"><span class="n">8</span><span><b>Smart apps</b><span class="en">A mast that sends a signal.</span><span class="ko">신호를 보내는 기둥.</span></span></li>
+      </ol>
+
+      <figcaption>
+        <span class="en">Fig. 1. The scene is drawn for this page to show the keywords. It is not taken from the article or the entries, and the links in step 3 are illustrative.</span>
+        <span class="ko">그림 1. 장면은 키워드를 보이려고 이 페이지에서 그린 것이다. 논문이나 당선작의 도판이 아니며, 3단계의 연결선은 설명용이다.</span>
+      </figcaption>
+    </figure>
+
+    <section class="sec wrap" aria-labelledby="h-purpose">
+      <div class="label"><h2 class="cap" id="h-purpose">Purpose</h2></div>
+      <div class="body">
+        <div class="main">
+          <p class="en">To identify the architectural and urban design concepts proposed in response to the pandemic, from the winning entries of design competitions held in Korea.</p>
+          <p class="ko">국내 포스트코로나 관련 건축·도시설계 공모전의 당선작에 나타난 건축·도시적 특성과 경향을 파악한다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec wrap" aria-labelledby="h-material">
+      <div class="label"><h2 class="cap" id="h-material">Material and method</h2></div>
+      <div class="body">
+        <div class="main">
+          <p class="en">102 winning entries from five competitions held in Korea in 2020. Each entry was labelled with keywords for its design concepts. The keywords were analysed by frequency, by semantic network analysis with centrality, and by LDA topic modelling.</p>
+          <p class="ko">2020년 국내 공모전 5개의 당선작 102점. 작품마다 설계 개념 키워드를 붙이고, 빈도분석, 의미망분석과 중심성 분석, LDA 토픽모델링으로 분석했다.</p>
+        </div>
+        <aside class="notes">
+          <dl>
+            <dt>Keywords</dt>
+            <dd>
+              <span class="en">Corona Virus, Design Competition, Case Study, Semantic Network Analysis, LDA Topic Modeling</span>
+              <span class="ko">코로나19, 디자인 공모전, 사례분석, 의미망분석, LDA 토픽모델링</span>
+            </dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="sec wrap" aria-labelledby="h-findings">
+      <div class="label"><h2 class="cap" id="h-findings">Findings</h2></div>
+      <div class="body">
+        <ol class="rows">
+          <li class="row">
+            <span class="when">1</span>
+            <div class="what">
+              <p class="ttl en">Social density control in common spaces was treated as the most important planned measure.</p>
+              <p class="ttl ko">공용공간의 사회적 밀도 조절이 가장 중요한 계획 요소로 다뤄졌다.</p>
+            </div>
+          </li>
+          <li class="row">
+            <span class="when">2</span>
+            <div class="what">
+              <p class="ttl en">Flexible spatial planning was treated as important for responding to the pandemic.</p>
+              <p class="ttl ko">가변적 공간 계획이 팬데믹 대응에 중요한 요소로 다뤄졌다.</p>
+            </div>
+          </li>
+          <li class="row">
+            <span class="when">3</span>
+            <div class="what">
+              <p class="ttl en">Greening of outdoor space also carried a large weight.</p>
+              <p class="ttl ko">외부공간의 녹화 계획도 비중이 컸다.</p>
+            </div>
+          </li>
+          <li class="row">
+            <span class="when">4</span>
+            <div class="what">
+              <p class="ttl en">Smart app use was not a major measure. It supported the other measures.</p>
+              <p class="ttl ko">스마트 앱 활용은 주요 요소가 아니었고 다른 요소를 보조했다.</p>
+            </div>
+          </li>
+          <li class="row">
+            <span class="when">5</span>
+            <div class="what">
+              <p class="ttl en">The entries took the density control and maintenance items of existing infection-prevention design guidelines as their main spatial measures.</p>
+              <p class="ttl ko">당선작들은 기존 감염 예방 설계 지침의 밀도 조절·유지 관리 항목을 주요 공간 계획 요소로 삼았다.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec wrap" aria-labelledby="h-sig">
+      <div class="label"><h2 class="cap" id="h-sig">Significance</h2></div>
+      <div class="body">
+        <div class="main">
+          <p class="en">The entries treated the density control and maintenance items of existing infection-prevention design guidelines as their main measures, and gave them the form of space: density control in common spaces, flexible plans and outdoor greening. Smart apps supported these measures. The study reached this by reading 102 competition entries as data, through keyword frequency, a semantic network and topics.</p>
+          <p class="ko">당선작들은 기존 감염 예방 설계 지침의 밀도 조절·유지 관리 항목을 주요 계획 요소로 다루고, 이를 공용공간의 밀도 조절, 가변적 평면, 외부공간 녹화라는 공간 계획으로 옮겼다. 스마트 앱은 이를 보조했다. 이 연구는 공모전 당선작 102점을 키워드 빈도, 의미망, 토픽으로 분석해 이를 확인했다.</p>
+        </div>
+
+        <figure class="sig">
+          <div class="fig-head">
+            <span class="cap">From guideline to space</span>
+            <span class="cap">Fig. 2</span>
+          </div>
+          <div class="sig-grid">
+            <div class="sig-from">
+              <svg class="vig" data-vig="sheet" viewBox="0 0 126 92" aria-hidden="true"></svg>
+              <p><b>Infection-prevention design guidelines</b><span class="en">Density control and maintenance items.</span><span class="ko">밀도 조절·유지 관리 항목.</span></p>
+            </div>
+            <div class="sig-arrow" aria-hidden="true"></div>
+            <ol class="sig-to">
+              <li>
+                <svg class="vig" data-vig="plaza" viewBox="0 0 126 92" aria-hidden="true"></svg>
+                <p><b>Density control in common spaces</b><span class="en">Treated as the most important measure.</span><span class="ko">가장 중요한 계획 요소로 다뤄졌다.</span></p>
+              </li>
+              <li>
+                <svg class="vig" data-vig="flex" viewBox="0 0 126 92" aria-hidden="true"></svg>
+                <p><b>Flexible spatial planning</b><span class="en">Important for responding to the pandemic.</span><span class="ko">팬데믹 대응에 중요한 요소.</span></p>
+              </li>
+              <li>
+                <svg class="vig" data-vig="green" viewBox="0 0 126 92" aria-hidden="true"></svg>
+                <p><b>Outdoor greening</b><span class="en">A large weight among the measures.</span><span class="ko">계획 요소 가운데 비중이 컸다.</span></p>
+              </li>
+              <li class="aux">
+                <svg class="vig" data-vig="smart" viewBox="0 0 126 92" aria-hidden="true"></svg>
+                <p><b>Smart apps</b><span class="en">Supporting, not a main measure.</span><span class="ko">주요 요소가 아닌 보조 수단.</span></p>
+              </li>
+            </ol>
+          </div>
+          <figcaption>
+            <span class="en">Fig. 2. Guideline items on the left, the measures in the entries on the right. The small drawings are made for this page.</span>
+            <span class="ko">그림 2. 왼쪽은 지침 항목, 오른쪽은 당선작의 계획 요소. 작은 그림은 이 페이지에서 그린 것이다.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec wrap" aria-labelledby="h-source">
+      <div class="label"><h2 class="cap" id="h-source">Source</h2></div>
+      <div class="body">
+        <div class="main">
+          <p class="en">This page summarises the Korean and English abstracts published on <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002787101" rel="noopener">KCI</a>.</p>
+          <p class="ko">이 페이지는 <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002787101" rel="noopener">KCI</a>에 실린 국문·영문 초록을 요약한 것이다.</p>
+        </div>
+      </div>
+    </section>
+  </article>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 Jingyu Choi</span>
+    <a href="../index.html#publications">Back to publications</a>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script src="../assets/paper.js"></script>
+</body>
+</html>
