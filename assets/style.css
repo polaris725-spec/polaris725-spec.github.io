@@ -55,6 +55,9 @@ a:hover { text-decoration-thickness: 2px; }
 .wrap { width: min(100% - 2 * var(--gutter), var(--maxw)); margin-inline: auto; }
 
 .cap { font-size: var(--fs-cap); font-weight: 400; letter-spacing: 0.16em; line-height: 1.6; text-transform: uppercase; }
+/* 작은 대문자 라벨 안의 한글(.hg)은 자간을 줄이고 조금 키운다 */
+.cap .ko { font-size: 1em; }
+.cap .hg { font-size: 12px; letter-spacing: 0.03em; line-height: 1; }
 
 .skip { position: absolute; left: 12px; top: -60px; z-index: 30; padding: 6px 10px; background: var(--ink); color: var(--paper); font-size: var(--fs-s); text-decoration: none; }
 .skip:focus { top: 10px; }
@@ -90,6 +93,7 @@ h1 .native { margin-left: 14px; font-size: 23px; letter-spacing: 0; white-space:
 /* 도면 */
 .fig { grid-column: 7 / 13; margin: 0; }
 .fig-head { display: flex; justify-content: space-between; gap: 16px; }
+.fig-head .cap:last-child { white-space: nowrap; }
 .axo { display: block; width: 100%; max-width: 430px; height: auto; margin: 0 auto; }
 .axo.wide { max-width: none; margin-top: 6px; }
 .axo .solid { fill: var(--paper); stroke: var(--ink); stroke-width: 0.95; stroke-linejoin: round; }
@@ -299,6 +303,25 @@ h1 .native { margin-left: 14px; font-size: 23px; letter-spacing: 0; white-space:
   .pair { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .row { grid-template-columns: minmax(0, 1fr); }
   .row .when { line-height: 1.6; }
+}
+
+/* 폭 350px 이하: 탭 다섯 개가 한 줄에 다 보이도록 간격을 줄인다 */
+@media (max-width: 350px) {
+  .tabs { gap: 8px; justify-content: space-between; }
+}
+
+/* 터치 화면: 모양은 그대로 두고 누르는 영역만 넓힌다 */
+@media (pointer: coarse) {
+  .lang button, .steps button, .playpause, .strap a, .go a, .foot-inner a { position: relative; }
+  .lang button::after, .playpause::after, .strap a::after, .go a::after, .foot-inner a::after { content: ""; position: absolute; inset: -11px -8px; }
+  .steps button::after { content: ""; position: absolute; inset: -3px -10px; }
+
+  /* 조작 막대: 손잡이의 누르는 영역을 28px로 키운다. 보이는 원은 12px 그대로다.
+     손잡이가 커진 만큼 막대를 양쪽으로 8px씩 늘리고 선은 그만큼 안쪽에 그려, 원이 선 끝까지 간다. */
+  .slide input { width: calc(100% + 16px); height: 44px; margin: -13px -8px; background-size: calc(100% - 16px) 1px; }
+  .slide input::-webkit-slider-thumb { width: 28px; height: 28px; border: 8px solid transparent; background-clip: padding-box; box-shadow: inset 0 0 0 1px var(--ink); }
+  .slide input::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 28px; border: 8px solid transparent; background-clip: padding-box; box-shadow: inset 0 0 0 1px var(--ink); }
+  .slide input::-moz-range-track { background: transparent; }
 }
 
 @media (prefers-reduced-motion: reduce) {
